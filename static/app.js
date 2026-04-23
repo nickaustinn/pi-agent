@@ -16,61 +16,107 @@ const CHARACTERS = {
 };
 
 const FACES = {
-  // warm US blonde
+  // Claudia-1: warm US blonde. Freckles, blush, sparkle eyes, tiny hoops.
   claudia1: `
     <svg viewBox="0 0 100 100">
-      <ellipse cx="50" cy="58" rx="40" ry="42" fill="#f4d27a"/>
-      <ellipse cx="50" cy="58" rx="27" ry="31" fill="#fbd6b9"/>
-      <path d="M23 48 Q30 24 50 24 Q70 24 77 48 Q63 38 50 40 Q37 38 23 48Z" fill="#f4d27a"/>
-      <circle cx="40" cy="55" r="2.6" fill="#3b7bbf"/>
-      <circle cx="60" cy="55" r="2.6" fill="#3b7bbf"/>
-      <ellipse class="mouth" cx="50" cy="72" rx="5" ry="1.6" fill="#d1577b"/>
+      <path d="M18 45 Q12 80 30 96 L70 96 Q88 80 82 45 Q78 20 50 18 Q22 20 18 45Z" fill="#f5c769"/>
+      <path d="M18 45 Q14 62 18 78" stroke="#d4a53f" stroke-width="2.4" fill="none" opacity="0.55"/>
+      <path d="M82 45 Q86 62 82 78" stroke="#d4a53f" stroke-width="2.4" fill="none" opacity="0.55"/>
+      <ellipse cx="50" cy="60" rx="27" ry="32" fill="#fbd6b9"/>
+      <path d="M22 42 Q28 22 50 23 Q72 22 78 42 Q66 34 55 40 Q44 36 38 40 Q28 36 22 42Z" fill="#f5c769"/>
+      <path d="M33 50 Q40 46 47 50" stroke="#a47a30" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <path d="M53 50 Q60 46 67 50" stroke="#a47a30" stroke-width="2.2" fill="none" stroke-linecap="round"/>
+      <ellipse cx="40" cy="57" rx="3.6" ry="4.2" fill="#3b7bbf"/>
+      <ellipse cx="60" cy="57" rx="3.6" ry="4.2" fill="#3b7bbf"/>
+      <circle cx="41" cy="55.2" r="1.3" fill="#fff"/>
+      <circle cx="61" cy="55.2" r="1.3" fill="#fff"/>
+      <path d="M36 53 l-1.2 -2 M43 52.5 l0 -2 M57 52.5 l0 -2 M64 53 l1.2 -2" stroke="#3a2a10" stroke-width="1" stroke-linecap="round"/>
+      <ellipse cx="32" cy="70" rx="4.4" ry="2.2" fill="#f7a8a8" opacity="0.7"/>
+      <ellipse cx="68" cy="70" rx="4.4" ry="2.2" fill="#f7a8a8" opacity="0.7"/>
+      <circle cx="45" cy="67" r="0.8" fill="#c88a5a"/>
+      <circle cx="55" cy="67" r="0.8" fill="#c88a5a"/>
+      <circle cx="50" cy="65" r="0.8" fill="#c88a5a"/>
+      <circle cx="23" cy="66" r="1.6" fill="#f5c769" stroke="#c29333" stroke-width="0.6"/>
+      <circle cx="77" cy="66" r="1.6" fill="#f5c769" stroke="#c29333" stroke-width="0.6"/>
+      <ellipse class="mouth" cx="50" cy="76" rx="5.4" ry="1.7" fill="#d1577b"/>
     </svg>`,
 
-  // dark bob, British
+  // Claudia-2: edgy British. Blunt bob, eyeliner wings, red lips, beauty mark.
   claudia2: `
     <svg viewBox="0 0 100 100">
-      <ellipse cx="50" cy="58" rx="38" ry="41" fill="#2f211f"/>
-      <ellipse cx="50" cy="59" rx="26" ry="30" fill="#e7bfa2"/>
-      <path d="M24 50 Q30 26 50 26 Q70 26 76 50 Q62 39 50 41 Q38 39 24 50Z" fill="#2f211f"/>
-      <circle cx="40" cy="56" r="2.6" fill="#3c9a4a"/>
-      <circle cx="60" cy="56" r="2.6" fill="#3c9a4a"/>
-      <ellipse class="mouth" cx="50" cy="73" rx="5" ry="1.6" fill="#b93635"/>
+      <path d="M18 44 Q17 82 30 90 L70 90 Q83 82 82 44 Q78 18 50 16 Q22 18 18 44Z" fill="#1f1412"/>
+      <ellipse cx="50" cy="60" rx="25" ry="31" fill="#e7bfa2"/>
+      <path d="M22 44 L22 52 L78 52 L78 44 Q78 22 50 20 Q22 22 22 44Z" fill="#1f1412"/>
+      <path d="M34 51 L47 49" stroke="#0a0405" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M53 49 L66 51" stroke="#0a0405" stroke-width="2.6" stroke-linecap="round"/>
+      <ellipse cx="40" cy="57" rx="3.4" ry="3" fill="#3fa84f"/>
+      <ellipse cx="60" cy="57" rx="3.4" ry="3" fill="#3fa84f"/>
+      <circle cx="41" cy="56" r="1.1" fill="#fff"/>
+      <circle cx="61" cy="56" r="1.1" fill="#fff"/>
+      <path d="M36 55 l-2 3 M64 55 l2 3" stroke="#0a0405" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+      <path d="M48 66 Q50 69 52 66" stroke="#b89075" stroke-width="1" fill="none" stroke-linecap="round"/>
+      <circle cx="62" cy="72" r="0.9" fill="#2a1a10"/>
+      <ellipse class="mouth" cx="50" cy="76" rx="5.2" ry="1.8" fill="#b93635"/>
     </svg>`,
 
-  // US brown-haired guy
+  // Claudy-1: confident US dude. Quiff + fade, thick brows (one raised), stubble.
   claudy1: `
     <svg viewBox="0 0 100 100">
-      <ellipse cx="50" cy="58" rx="28" ry="32" fill="#d89e74"/>
-      <path d="M22 44 Q30 22 50 22 Q70 22 78 44 L78 50 Q60 38 50 41 Q40 38 22 50 Z" fill="#5a3a22"/>
-      <circle cx="40" cy="56" r="2.4" fill="#6b4a2a"/>
-      <circle cx="60" cy="56" r="2.4" fill="#6b4a2a"/>
-      <ellipse class="mouth" cx="50" cy="73" rx="5" ry="1.4" fill="#a04a48"/>
+      <ellipse cx="50" cy="60" rx="27" ry="32" fill="#c98f62"/>
+      <path d="M22 45 Q26 18 50 18 Q74 18 78 45 Q72 28 50 30 Q38 28 22 45Z" fill="#3e2814"/>
+      <path d="M22 45 L22 58 L26 50 Z" fill="#1f1207"/>
+      <path d="M78 45 L78 58 L74 50 Z" fill="#1f1207"/>
+      <path d="M34 50 Q40 46 47 49" stroke="#2a1a0a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <path d="M53 47 Q60 43 66 46" stroke="#2a1a0a" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      <ellipse cx="40" cy="57" rx="3" ry="3.2" fill="#6b4a2a"/>
+      <ellipse cx="60" cy="57" rx="3" ry="3.2" fill="#6b4a2a"/>
+      <circle cx="41" cy="56" r="1" fill="#fff"/>
+      <circle cx="61" cy="56" r="1" fill="#fff"/>
+      <g fill="#4a2a18" opacity="0.55">
+        <circle cx="36" cy="73" r="0.7"/>
+        <circle cx="40" cy="77" r="0.7"/>
+        <circle cx="44" cy="80" r="0.7"/>
+        <circle cx="50" cy="82" r="0.7"/>
+        <circle cx="56" cy="80" r="0.7"/>
+        <circle cx="60" cy="77" r="0.7"/>
+        <circle cx="64" cy="73" r="0.7"/>
+        <circle cx="39" cy="70" r="0.7"/>
+        <circle cx="61" cy="70" r="0.7"/>
+      </g>
+      <ellipse class="mouth" cx="50" cy="74" rx="5.2" ry="1.6" fill="#8a3f3d"/>
     </svg>`,
 
-  // British glasses guy
+  // Claudy-2: nerdy Brit. Curly cloud-hair, big round glasses, goofy grin.
   claudy2: `
     <svg viewBox="0 0 100 100">
-      <ellipse cx="50" cy="58" rx="28" ry="32" fill="#d39e78"/>
-      <circle cx="34" cy="32" r="9" fill="#2a1a10"/>
-      <circle cx="45" cy="26" r="9" fill="#2a1a10"/>
-      <circle cx="55" cy="26" r="9" fill="#2a1a10"/>
-      <circle cx="66" cy="32" r="9" fill="#2a1a10"/>
-      <circle cx="40" cy="56" r="6" fill="none" stroke="#111418" stroke-width="1.6"/>
-      <circle cx="60" cy="56" r="6" fill="none" stroke="#111418" stroke-width="1.6"/>
-      <line x1="46" y1="56" x2="54" y2="56" stroke="#111418" stroke-width="1.6"/>
-      <circle cx="40" cy="56" r="1.8" fill="#3a2a1a"/>
-      <circle cx="60" cy="56" r="1.8" fill="#3a2a1a"/>
-      <ellipse class="mouth" cx="50" cy="74" rx="5" ry="1.4" fill="#8f4644"/>
+      <ellipse cx="50" cy="60" rx="27" ry="32" fill="#d4a07a"/>
+      <circle cx="28" cy="36" r="10" fill="#3a2210"/>
+      <circle cx="40" cy="26" r="10" fill="#3a2210"/>
+      <circle cx="52" cy="22" r="10" fill="#3a2210"/>
+      <circle cx="64" cy="26" r="10" fill="#3a2210"/>
+      <circle cx="74" cy="36" r="9" fill="#3a2210"/>
+      <circle cx="25" cy="44" r="7" fill="#3a2210"/>
+      <circle cx="75" cy="44" r="7" fill="#3a2210"/>
+      <path d="M34 47 Q40 43 47 47" stroke="#2a1a10" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M53 47 Q60 43 66 47" stroke="#2a1a10" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <circle cx="40" cy="57" r="8.2" fill="rgba(255,255,255,0.05)" stroke="#0c0c10" stroke-width="2.2"/>
+      <circle cx="60" cy="57" r="8.2" fill="rgba(255,255,255,0.05)" stroke="#0c0c10" stroke-width="2.2"/>
+      <line x1="48.2" y1="57" x2="51.8" y2="57" stroke="#0c0c10" stroke-width="2.2"/>
+      <circle cx="40" cy="57" r="2" fill="#3a2a1a"/>
+      <circle cx="60" cy="57" r="2" fill="#3a2a1a"/>
+      <circle cx="41" cy="56" r="0.7" fill="#fff"/>
+      <circle cx="61" cy="56" r="0.7" fill="#fff"/>
+      <ellipse class="mouth" cx="50" cy="76" rx="6" ry="2" fill="#7a3432"/>
+      <rect x="47" y="75" width="6" height="1.5" fill="#fff" opacity="0.85"/>
     </svg>`,
 
-  // fallback (used for any unrecognized voice)
+  // Fallback for any unmapped voice.
   default: `
     <svg viewBox="0 0 100 100">
-      <circle cx="50" cy="52" r="34" fill="#2a3141"/>
-      <circle cx="40" cy="50" r="2.6" fill="#c7d0e0"/>
-      <circle cx="60" cy="50" r="2.6" fill="#c7d0e0"/>
-      <ellipse class="mouth" cx="50" cy="70" rx="5" ry="1.6" fill="#c7d0e0"/>
+      <circle cx="50" cy="54" r="34" fill="#1a1a1a" stroke="#2a7a42" stroke-width="1"/>
+      <circle cx="40" cy="52" r="2.6" fill="#5eff8a"/>
+      <circle cx="60" cy="52" r="2.6" fill="#5eff8a"/>
+      <ellipse class="mouth" cx="50" cy="70" rx="5" ry="1.6" fill="#5eff8a"/>
     </svg>`,
 };
 
