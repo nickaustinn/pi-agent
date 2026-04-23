@@ -102,17 +102,29 @@ footer {
   border-top: 1px solid #222938;
 }
 
-#mic {
+button {
   background: var(--accent);
   color: #0b1020;
   border: 0;
   border-radius: 999px;
-  padding: 14px 22px;
+  padding: 12px 20px;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
   user-select: none;
-  transition: transform 0.05s ease, background 0.15s ease;
+  transition: transform 0.05s ease, background 0.15s ease, color 0.15s ease;
+}
+
+button.secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid #2a3141;
+}
+
+button.secondary.on {
+  background: #3da57a;
+  color: #04140c;
+  border-color: #3da57a;
 }
 
 #mic.recording {
@@ -121,7 +133,7 @@ footer {
   transform: scale(1.03);
 }
 
-#mic:disabled {
+button:disabled {
   opacity: 0.5;
   cursor: not-allowed;
 }
