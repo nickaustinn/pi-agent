@@ -9,9 +9,9 @@ mkdir -p "$DEST"
 
 VOICES=(
   "en/en_US/amy/medium/en_US-amy-medium"
-  "en/en_US/ryan/high/en_US-ryan-high"
   "en/en_GB/alba/medium/en_GB-alba-medium"
-  "en/en_US/lessac/medium/en_US-lessac-medium"
+  "en/en_US/ryan/high/en_US-ryan-high"
+  "en/en_GB/alan/medium/en_GB-alan-medium"
 )
 
 for v in "${VOICES[@]}"; do
