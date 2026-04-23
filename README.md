@@ -4,12 +4,11 @@ A personal AI sidekick with a fun, slightly-snarky personality.
 
 - **Brain:** `llama-3.3-70b-versatile` via [Groq](https://groq.com) (free API)
 - **Ears:** Groq Whisper (`whisper-large-v3-turbo`)
-- **Voice:** [Piper TTS](https://github.com/rhasspy/piper) — local, free, lots of voices
-- **Face:** tiny FastAPI server + vanilla JS frontend
+- **Voice:** [ElevenLabs](https://elevenlabs.io) by default, or local [Piper TTS](https://github.com/rhasspy/piper) as fallback
+- **Face:** tiny FastAPI server + vanilla JS frontend with animated SVG avatars
 
 Designed to eventually run headless on a Raspberry Pi with a USB mic + speaker.
-Everything that talks to the network goes through one API key (Groq). TTS stays
-local.
+Toggle `TTS_PROVIDER=piper` in `.env` to run fully offline (with Piper voices).
 
 ## Setup
 
@@ -20,8 +19,9 @@ pip install -r requirements.txt
 
 cp .env.example .env
 # paste your Groq API key (get one free at console.groq.com)
+# optional: paste your ElevenLabs key (free account at elevenlabs.io)
 
-./download_voices.sh   # grabs 4 starter voices (~300 MB total)
+./download_voices.sh   # only needed if using the Piper fallback (~300 MB)
 ```
 
 ## Run (web)

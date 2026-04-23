@@ -6,13 +6,12 @@ const logEl = document.getElementById("log");
 const titleEl = document.getElementById("title");
 const faceEl = document.getElementById("face");
 
-// Raw Piper voice id → display character. Anything missing falls back to the
-// raw name.
-const CHARACTERS = {
-  "en_US-amy-medium":   { label: "Claudia-1", face: "claudia1" },
-  "en_GB-alba-medium":  { label: "Claudia-2", face: "claudia2" },
-  "en_US-ryan-high":    { label: "Claudy-1",  face: "claudy1"  },
-  "en_GB-alan-medium":  { label: "Claudy-2",  face: "claudy2"  },
+// Character id → face id. Labels come from the server.
+const CHARACTER_FACE = {
+  claudia1: "claudia1",
+  claudia2: "claudia2",
+  claudy1:  "claudy1",
+  claudy2:  "claudy2",
 };
 
 const FACES = {
@@ -140,27 +139,32 @@ let lastSpeechAt = 0;
 let utteranceStartedAt = 0;
 let currentAudio = null;
 
+// Populated from /api/voices. id → label.
+const characterLabels = {};
+
 function setStatus(text) { statusEl.textContent = text; }
+
+function currentLabel() {
+  return characterLabels[voiceSelect.value] || voiceSelect.value || "pi-agent";
+}
 
 function appendTurn(who, text) {
   const el = document.createElement("div");
   el.className = `turn ${who}`;
-  const who_label = who === "user" ? "you" : (characterFor(voiceSelect.value).label.toLowerCase());
-  el.innerHTML = `<span class="who">${who_label}</span>`;
+  const whoLabel = who === "user" ? "you" : currentLabel().toLowerCase();
+  el.innerHTML = `<span class="who">${whoLabel}</span>`;
   el.appendChild(document.createTextNode(text));
   logEl.appendChild(el);
   logEl.scrollTop = logEl.scrollHeight;
 }
 
-function characterFor(voiceId) {
-  return CHARACTERS[voiceId] || { label: voiceId, face: "default" };
-}
-
 function applyCharacter() {
-  const c = characterFor(voiceSelect.value);
-  titleEl.textContent = c.label;
-  document.title = `${c.label} · pi-agent`;
-  faceEl.innerHTML = FACES[c.face] || FACES.default;
+  const id = voiceSelect.value;
+  const label = currentLabel();
+  titleEl.textContent = label;
+  document.title = `${label} · pi-agent`;
+  const faceId = CHARACTER_FACE[id] || "default";
+  faceEl.innerHTML = FACES[faceId] || FACES.default;
   faceEl.classList.remove("talking");
 }
 
@@ -170,23 +174,18 @@ function setTalking(on) {
 
 async function loadVoices() {
   const res = await fetch("/api/voices");
-  const { voices } = await res.json();
-  if (!voices.length) {
-    setStatus("no voices installed — run ./download_voices.sh");
+  const { characters = [] } = await res.json();
+  if (!characters.length) {
+    setStatus("no characters configured on the server");
     micBtn.disabled = true;
     listenBtn.disabled = true;
     return;
   }
-  // Sort so our labeled characters come first, in Claudia-1/2, Claudy-1/2 order.
-  const preferred = ["en_US-amy-medium", "en_GB-alba-medium", "en_US-ryan-high", "en_GB-alan-medium"];
-  const ordered = [
-    ...preferred.filter((v) => voices.includes(v)),
-    ...voices.filter((v) => !preferred.includes(v)),
-  ];
-  for (const v of ordered) {
+  for (const c of characters) {
+    characterLabels[c.id] = c.label;
     const opt = document.createElement("option");
-    opt.value = v;
-    opt.textContent = characterFor(v).label;
+    opt.value = c.id;
+    opt.textContent = c.label;
     voiceSelect.appendChild(opt);
   }
   applyCharacter();
@@ -248,7 +247,7 @@ async function sendRecording(blob) {
   const form = new FormData();
   const ext = (blob.type.split("/")[1] || "webm").split(";")[0];
   form.append("audio", blob, `mic.${ext}`);
-  form.append("voice", voiceSelect.value);
+  form.append("character", voiceSelect.value);
   form.append("history", JSON.stringify(history));
 
   setStatus("thinking...");
@@ -256,14 +255,14 @@ async function sendRecording(blob) {
   try {
     const res = await fetch("/api/chat", { method: "POST", body: form });
     if (!res.ok) throw new Error((await res.text()) || res.statusText);
-    const { transcript, reply, audio_base64 } = await res.json();
+    const { transcript, reply, audio_base64, audio_mime } = await res.json();
 
     appendTurn("user", transcript);
     appendTurn("agent", reply);
     history.push({ role: "user", content: transcript });
     history.push({ role: "assistant", content: reply });
 
-    await playReply(`data:audio/wav;base64,${audio_base64}`);
+    await playReply(`data:${audio_mime || "audio/wav"};base64,${audio_base64}`);
   } catch (err) {
     setStatus(`error: ${err.message}`);
     if (listenMode) resumeListening();
