@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>pi-agent</title>
+    <link rel="stylesheet" href="/static/style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>pi-agent</h1>
+      <label>
+        voice
+        <select id="voice"></select>
+      </label>
+    </header>
+
+    <main id="log" aria-live="polite"></main>
+
+    <footer>
+      <button id="mic" type="button">hold to talk</button>
+      <span id="status">idle</span>
+    </footer>
+
+    <script src="/static/app.js"></script>
+  </body>
+</html>
